@@ -345,6 +345,7 @@ class Executor(RealExecutor):
             "SLURM_SUBMIT_DIR",
             "SLURM_SUBMIT_HOST",
             "SLURM_MEM_PER_CPU",
+            "SLURM_MEM_PER_NODE",
             "SLURM_CONF",
         }
         for var in list(popen_env):
