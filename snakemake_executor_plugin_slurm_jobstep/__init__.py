@@ -437,7 +437,9 @@ def get_cpu_setting(job: JobExecutorInterface, gpu: bool) -> str:
             return ""
         return f"--cpus-per-gpu={cpus_per_gpu}"
     else:
-        return f"--cpus-per-task={cpus_per_task}"
+        # Threads can be zero, thus take the max with 1 to make
+        # slurm happy.
+        return f"--cpus-per-task={max(1, cpus_per_task)}"
 
 
 def _coerce_int_resource(value, resource_name: str) -> int:
